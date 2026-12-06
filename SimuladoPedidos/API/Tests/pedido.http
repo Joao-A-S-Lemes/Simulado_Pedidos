@@ -1,0 +1,28 @@
+### Listar
+GET http://localhost:5106/api/pedido/listar
+
+### Cadastrar
+POST http://localhost:5106/api/pedido/cadastrar
+Content-Type: application/json
+
+{ 
+    "descricao": "Hot-Dog",
+    "valor": 12.0
+}
+
+### Alterar
+PATCH http://localhost:5106/api/pedido/alterar/2
+
+### Alterar
+PATCH http://localhost:5106/api/pedido/alterarvalor/1
+Content-Type: application/json
+
+{ 
+    "valor": 20.5 
+}
+
+### Listar não entregues
+GET http://localhost:5106/api/pedido/naorentregues
+
+### listar entregues
+GET http://localhost:5106/api/pedido/entregues
