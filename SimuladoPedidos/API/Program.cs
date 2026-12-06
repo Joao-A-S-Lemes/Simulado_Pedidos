@@ -28,6 +28,8 @@ app.MapGet("/api/pedido/listar", ([FromServices] AppDataContext ctx) =>
 app.MapPost("/api/pedido/cadastrar",
     ([FromServices] AppDataContext ctx, [FromBody] Pedido pedido) =>
     {
+        pedido.Status = "Recebido";
+        pedido.CriadoEm = DateTime.Now;
         ctx.Pedidos.Add(pedido);
         ctx.SaveChanges();
         return Results.Created("", pedido);
@@ -60,6 +62,10 @@ app.MapPatch("/api/pedido/alterarvalor/{id}",
     ([FromServices] AppDataContext ctx, [FromRoute] int id, [FromBody] Pedido pedidoAlterado) =>
 {
     Pedido? pedidoEncontrado = ctx.Pedidos.Find(id);
+    if (pedidoEncontrado is null)
+    {
+        return Results.NotFound("Pedido não encontrado!");
+    }
 
     pedidoEncontrado.Valor = pedidoAlterado.Valor;
 
@@ -68,8 +74,8 @@ app.MapPatch("/api/pedido/alterarvalor/{id}",
     return Results.Ok(pedidoEncontrado);
 });
 
-//GET /api/pedido/naorentregues
-app.MapGet("/api/pedido/naorentregues", ([FromServices] AppDataContext ctx) =>
+//GET /api/pedido/naoentregues
+app.MapGet("/api/pedido/naoentregues", ([FromServices] AppDataContext ctx) =>
 {
     return Results.Ok(ctx.Pedidos.Where(x => x.Status != "Entregue"));
 });
